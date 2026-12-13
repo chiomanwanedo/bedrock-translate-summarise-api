@@ -55,7 +55,7 @@ Observability: Lambda logs · API access logs · Bedrock model invocation logs
 | By hand (CLI) | 12 / 12 | 490 ms, **$0.0209** | 534 ms, **$0.0454** |
 | CloudFormation | 12 / 12 | 493 ms, **$0.0210** | 533 ms, **$0.0467** |
 
-The tests cover five translations, five summaries and two negative tests:
+Every input, output and verdict is in [evidence/test-results.md](evidence/test-results.md). The tests cover five translations, five summaries and two negative tests:
 - **Translations:** numbers, times, room names, an order ID and a URL all kept unchanged.
 - **Summaries:** paragraph and bullet styles, with expected facts listed for each.
 - **Negative tests:** a missing `target_language` and an invalid `style` both returned `400`.
