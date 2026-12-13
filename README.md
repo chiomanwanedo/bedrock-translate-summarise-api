@@ -89,8 +89,8 @@ So the API returned complete answers; only the display was shortened. **Lesson: 
 ### 4. A summary can be accurate and still mislead
 The IT report summary kept every number but **left out "no data was lost"** after mentioning a 2-hour shared drive outage. Nothing it said was wrong, but a reader would reasonably wonder whether data had been lost. The model also turned "next month" into "December", which was correct but was its own inference.
 
-### 5. The token-spike alarm fired, and it watches the whole Region
-On 12 Dec at 15:12 UTC the `tsapi-token-spike` alarm went into ALARM and emailed me: **8,516 tokens** in the 5 minutes from 15:07, against a threshold of 5,000 (screenshot 06). One run of the test suite uses roughly 2,150 tokens (5 translations at about 135 tokens each, plus 5 summaries at about 296 each), so 8,516 is about **four runs** inside one 5-minute window.
+### 5. I triggered the token-spike alarm on purpose, and it watches the whole Region
+I ran the test script with 4 rounds. That sent **8,516 tokens** in the 5 minutes from 15:07 UTC on 12 Dec, against a threshold of 5,000. The `tsapi-token-spike` alarm went into ALARM at 15:12 and emailed me (screenshot 06). One round uses roughly 2,150 tokens, so four rounds is about 8,500.
 
 The alarm adds up **all** Bedrock input and output tokens in eu-west-2, with no model or profile filter. That catches a spike from any source, but it can't say **which** app caused it, and any other Bedrock workload in the same Region counts towards it. The per-endpoint split is on the dashboard, not in the alarm.
 
